@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>Work Notes</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🗒️</div>
+      <div>
+        <div class="title">Work Notes</div>
+        <div class="subtitle">Заметки о проделанной работе</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="add" role="tab">Добавить</button>
+      <button class="tab" data-tab="history" role="tab">История</button>
+      <button class="tab" data-tab="models" role="tab">Модели</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ADD -->
+    <section class="panel" id="tab-add">
+      <h2>Новая запись</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Модель</label>
+          <div class="row">
+            <select id="modelSelect"></select>
+            <button id="addModelBtn" class="btn secondary" type="button">+ Модель</button>
+          </div>
+          <div class="hint">Если модели нет, добавь её, потом выбери.</div>
+        </div>
+
+        <div class="field">
+          <label>Цвет</label>
+          <input id="colorInput" type="text" placeholder="например: чёрный / матовый" />
+        </div>
+
+        <div class="field">
+          <label>Размер</label>
+          <input id="sizeInput" type="text" placeholder="например: 42 или 36-54 или S-XL" />
+        </div>
+
+        <div class="field">
+          <label>Количество</label>
+          <input id="qtyInput" type="number" inputmode="numeric" min="0" placeholder="например: 50" />
+        </div>
+
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Комментарий (необязательно)</label>
+          <input id="noteInput" type="text" placeholder="например: упаковка / маркировка / сканер" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn primary" type="button">Сохранить</button>
+        <button id="clearBtn" class="btn secondary" type="button">Очистить</button>
+      </div>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel hidden" id="tab-history">
+      <div class="row between">
+        <h2>История</h2>
+        <div class="row">
+          <button id="exportBtn" class="btn secondary" type="button">Экспорт CSV</button>
+          <button id="wipeBtn" class="btn danger" type="button">Очистить всё</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Поиск</label>
+          <input id="searchInput" type="text" placeholder="модель / цвет / размер / комментарий" />
+        </div>
+
+        <div class="field">
+          <label>Фильтр по модели</label>
+          <select id="filterModelSelect"></select>
+        </div>
+
+        <div class="field">
+          <label>Фильтр по размеру</label>
+          <input id="filterSizeInput" type="text" placeholder="например: 42" />
+        </div>
+      </div>
+
+      <div class="summary" id="summaryBox"></div>
+
+      <div class="list" id="historyList"></div>
+    </section>
+
+    <!-- MODELS -->
+    <section class="panel hidden" id="tab-models">
+      <div class="row between">
+        <h2>Модели</h2>
+        <button id="addModelBtn2" class="btn primary" type="button">+ Добавить модель</button>
+      </div>
+
+      <div class="list" id="modelsList"></div>
+      <div class="hint">
+        Подсказка: можно добавлять и модели сканера, и модели одежды, и любые задачи.
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+  <script>
+    // PWA SW register
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+</body>
+</html>
